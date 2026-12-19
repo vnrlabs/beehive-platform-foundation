@@ -1,0 +1,15 @@
+{
+    "name": "example/foundation-staging-ci",
+    "description": "Standalone Platform Foundation migration test driver.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "~8.5.0"
+    },
+    "scripts": {
+        "test": [
+            "composer --working-dir=../.. validate --strict",
+            "sh stage-contracts.sh"
+        ]
+    }
+}

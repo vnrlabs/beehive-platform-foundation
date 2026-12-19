@@ -4,7 +4,7 @@
 
 ## Install
 
-Add Foundation and Platform Contracts to the host's Composer dependencies. For a monorepo checkout, configure their directories as path repositories in the host manifest. While the packages are untagged, map both path packages to `1.x-dev` using Composer's repository `options.versions` and allow the dev line explicitly in the host. The [clean-host test](tests/install-host.sh) constructs a complete example manifest. Use compatible stable tags when available.
+Install compatible tagged versions with Composer when they are available. The Foundation manifest declares Platform Contracts as a runtime dependency. For a development host, use explicit Composer path repositories and allow the development version only in that host.
 
 Laravel discovers `FoundationServiceProvider`. Its configuration namespace is `platform-foundation`. The reserved `exception_mappings` setting defaults to an empty array and can be overridden by the host. Composer installation requires no Foundation setup scripts or config publication. The package owns no data, routes, permissions, or events.
 
@@ -13,18 +13,11 @@ Laravel discovers `FoundationServiceProvider`. Its configuration namespace is `p
 From this directory with PHP 8.5 and Composer:
 
 ```sh
-composer validate --strict --no-check-lock
-composer test
+composer validate --strict
+composer --working-dir=tests/ci test
 ```
 
-The test installs Foundation in a temporary Laravel 13 host with its own Composer autoloader. To use the repository Docker runtime, run the checks from the repository root:
-
-```sh
-docker build -t hello-beehive-checks .
-docker run --rm --user "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp/composer \
-  -v "$PWD:/var/www/html" -w /var/www/html/packages/platform-foundation \
-  hello-beehive-checks sh -ec 'composer validate --strict --no-check-lock && composer test'
-```
+The staging fixture fetches an exact commit of the standalone Platform Contracts repository into a temporary directory. It sets `PLATFORM_CONTRACTS_PATH` for the clean Laravel 13 host tests and the runtime-only boot check. The fixture uses an explicit development override while Platform Contracts is unreleased. This does not change Foundation's production requirements. To use a local dependency checkout, run `PLATFORM_CONTRACTS_PATH=/absolute/path/to/platform-contracts composer test`. With a compatible stable dependency available from Packagist, `composer test` can resolve it without the override.
 
 ## Shared controller
 
