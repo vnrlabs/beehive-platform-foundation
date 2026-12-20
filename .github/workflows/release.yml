@@ -1,0 +1,39 @@
+name: Release Platform Foundation
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Approved full commit SHA
+        required: true
+        type: string
+      version:
+        description: SemVer without the v prefix
+        required: true
+        type: string
+      publish:
+        description: Request approval to publish
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    uses: vnrlabs/beehive-workflows/.github/workflows/package-release.yml@afd1f9fe52d013fed1484c7baae4665aaed07f0e
+    with:
+      package: vnrlabs/platform-foundation
+      destination: vnrlabs/beehive-platform-foundation
+      commit: ${{ inputs.commit }}
+      version: ${{ inputs.version }}
+      channel: packagist
+      publish: ${{ inputs.publish }}
+      solo-maintainer: true
+      runtime-matrix: '{"include":[{"php":"8.5"}]}'
+      php-version: '8.5'
+      extensions: pdo_sqlite
+      approved-licenses: '["MIT","BSD-3-Clause","Apache-2.0"]'
+      required-files: '["config","resources/lang","src"]'

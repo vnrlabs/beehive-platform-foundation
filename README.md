@@ -17,7 +17,7 @@ composer validate --strict
 composer --working-dir=tests/ci test
 ```
 
-The staging fixture fetches an exact commit of the standalone Platform Contracts repository into a temporary directory. It sets `PLATFORM_CONTRACTS_PATH` for the clean Laravel 13 host tests and the runtime-only boot check. The fixture uses an explicit development override while Platform Contracts is unreleased. This does not change Foundation's production requirements. To use a local dependency checkout, run `PLATFORM_CONTRACTS_PATH=/absolute/path/to/platform-contracts composer test`. With a compatible stable dependency available from Packagist, `composer test` can resolve it without the override.
+The clean Laravel 13 host tests and runtime-only boot check resolve Platform Contracts from default Packagist. To rehearse with the pinned pre-release Platform Contracts checkout, run `sh tests/ci/stage-contracts.sh`. The staging override only applies to temporary test hosts.
 
 ## Shared controller
 

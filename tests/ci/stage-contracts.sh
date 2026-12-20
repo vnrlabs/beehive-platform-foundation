@@ -6,7 +6,7 @@ contracts_commit=295a6744006efc81a95c3b33a3b107703f13efe9
 contracts_dir=$(mktemp -d)
 trap 'rm -rf -- "$contracts_dir"' EXIT
 git init -q "$contracts_dir"
-git -C "$contracts_dir" fetch -q --depth=1 https://github.com/vnrlabs/platform-contracts.git "$contracts_commit"
+git -C "$contracts_dir" fetch -q --depth=1 https://github.com/vnrlabs/beehive-platform-contracts.git "$contracts_commit"
 git -C "$contracts_dir" checkout -q --detach FETCH_HEAD
 test "$(git -C "$contracts_dir" rev-parse HEAD)" = "$contracts_commit"
 
