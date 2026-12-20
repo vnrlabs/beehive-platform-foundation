@@ -15,3 +15,11 @@ jobs:
       working-directory: tests/ci
       runtime-matrix: '{"include":[{"php":"8.5"}]}'
       extensions: pdo_sqlite
+
+  integrity:
+    uses: vnrlabs/beehive-workflows/.github/workflows/public-package-integrity.yml@afd1f9fe52d013fed1484c7baae4665aaed07f0e
+    with:
+      php-version: '8.5'
+      extensions: pdo_sqlite
+      approved-licenses: '["MIT","BSD-3-Clause","Apache-2.0"]'
+      required-files: '["config","resources/lang","src"]'

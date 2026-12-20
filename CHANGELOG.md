@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
 - Added the independently installable Laravel Foundation package and its discoverable provider.
 - Added the thin shared Laravel controller base.
