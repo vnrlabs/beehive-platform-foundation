@@ -23,7 +23,7 @@ jobs:
   release:
     permissions:
       contents: write
-    uses: vnrlabs/beehive-workflows/.github/workflows/package-release.yml@afd1f9fe52d013fed1484c7baae4665aaed07f0e
+    uses: vnrlabs/beehive-workflows/.github/workflows/package-release.yml@0d028c67c84a89bcd4c3b4b9a9b16bc5672c1852
     with:
       package: vnrlabs/platform-foundation
       destination: vnrlabs/beehive-platform-foundation
